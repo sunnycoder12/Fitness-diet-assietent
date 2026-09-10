@@ -32,27 +32,27 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col text-slate-900 selection:bg-brand-500 selection:text-white">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 h-24 flex items-center transition-all">
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-10 flex items-center justify-between">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-subtle">
-              <Activity className="w-6 h-6 stroke-[2.2]" />
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 h-16 sm:h-20 lg:h-24 flex items-center transition-all">
+        <div className="max-w-7xl mx-auto w-full px-3.5 sm:px-6 lg:px-10 flex items-center justify-between">
+          <div className="flex items-center gap-2.5 sm:gap-3.5">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-xl sm:rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-subtle">
+              <Activity className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 stroke-[2.2]" />
             </div>
-            <div className="flex items-center gap-2.5">
-              <span className="font-extrabold text-xl tracking-tight text-slate-900">
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-base sm:text-lg lg:text-xl tracking-tight text-slate-900">
                 FitGenie<span className="text-brand-600">.ai</span>
               </span>
-              <span className="hidden sm:inline-flex text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span className="hidden md:inline-flex text-[10px] lg:text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 lg:px-3 lg:py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                 Clinical Health
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             {isAuthenticated ? (
               <Link
                 to="/dashboard"
-                className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-subtle transition inline-flex items-center gap-2"
+                className="px-4 sm:px-5 py-2 sm:py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-subtle transition inline-flex items-center gap-2"
               >
                 <span>Dashboard</span>
                 <ArrowRight className="w-4 h-4" />
@@ -62,20 +62,20 @@ export const LandingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDemoClick}
-                  className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 rounded-xl transition"
+                  className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-2.5 text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 rounded-xl transition"
                 >
                   <Zap className="w-4 h-4 text-brand-600" />
                   <span>Demo Mode</span>
                 </button>
                 <Link
                   to="/login"
-                  className="text-xs font-bold text-slate-700 hover:text-slate-900 transition px-3 py-2"
+                  className="text-xs font-bold text-slate-700 hover:text-slate-900 transition px-2.5 sm:px-3 py-2"
                 >
                   Sign in
                 </Link>
                 <Link
                   to="/register"
-                  className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-subtle transition"
+                  className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-subtle transition"
                 >
                   Get Started
                 </Link>
@@ -86,7 +86,7 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+      <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             

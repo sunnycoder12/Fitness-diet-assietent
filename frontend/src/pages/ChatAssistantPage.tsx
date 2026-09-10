@@ -139,39 +139,39 @@ export const ChatAssistantPage: React.FC = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-9rem)] flex flex-col lg:flex-row gap-5 pb-2 max-w-7xl mx-auto">
+    <div className="h-[calc(100dvh-12rem)] sm:h-[calc(100vh-9rem)] flex flex-col lg:flex-row gap-5 pb-2 max-w-7xl mx-auto">
       {/* Main Conversation Stream */}
       <div className="flex-1 flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between bg-white">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-subtle">
-              <Bot className="w-5 h-5 stroke-[2]" />
+        <div className="px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200/80 flex items-center justify-between bg-white gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-subtle shrink-0">
+              <Bot className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2]" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold text-slate-900">FitGenie AI Assistant</h2>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <h2 className="text-xs sm:text-sm font-bold text-slate-900 truncate">FitGenie AI Assistant</h2>
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
               </div>
-              <p className="text-[11px] text-slate-500">Calibrated to your fitness profile</p>
+              <p className="text-[10px] sm:text-[11px] text-slate-500 truncate">Calibrated to your profile</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {isSpeaking && (
               <button
                 onClick={stopSpeaking}
-                className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 bg-red-50 text-red-700 border border-red-200 rounded-xl hover:bg-red-100 transition cursor-pointer"
+                className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1.5 bg-red-50 text-red-700 border border-red-200 rounded-xl hover:bg-red-100 transition cursor-pointer"
               >
                 <VolumeX className="w-3.5 h-3.5 stroke-[2]" />
-                <span>Stop Voice</span>
+                <span className="hidden xs:inline sm:inline">Stop</span>
               </button>
             )}
 
             <button
               onClick={startNewSession}
               title="New conversation"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-xl border border-slate-200 transition cursor-pointer"
+              className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3.5 py-1.5 text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-xl border border-slate-200 transition cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 stroke-[2]" />
               <span>New</span>
@@ -253,12 +253,12 @@ export const ChatAssistantPage: React.FC = () => {
         </div>
 
         {/* Suggested Prompts */}
-        <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50/50 overflow-x-auto whitespace-nowrap flex items-center gap-2">
+        <div className="px-3 py-2 sm:px-4 sm:py-2.5 border-t border-slate-100 bg-slate-50/50 overflow-x-auto no-scrollbar whitespace-nowrap flex items-center gap-1.5 sm:gap-2">
           {SUGGESTED_PROMPTS.map((prompt, idx) => (
             <button
               key={idx}
               onClick={() => handleSend(prompt)}
-              className="text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900 px-3 py-1 rounded-full shadow-2xs transition cursor-pointer"
+              className="text-[11px] sm:text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900 px-2.5 sm:px-3 py-1 rounded-full shadow-2xs transition cursor-pointer shrink-0"
             >
               {prompt}
             </button>
@@ -266,13 +266,13 @@ export const ChatAssistantPage: React.FC = () => {
         </div>
 
         {/* Input Bar */}
-        <div className="p-4 border-t border-slate-200/80 bg-white">
+        <div className="p-2.5 sm:p-4 border-t border-slate-200/80 bg-white">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-2 sm:gap-3"
           >
             <VoiceButton
               onTranscript={handleVoiceTranscript}
@@ -283,14 +283,14 @@ export const ChatAssistantPage: React.FC = () => {
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder="Ask anything about nutrition, workouts, or recovery..."
-              className="flex-1 text-xs py-2 px-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-brand-600 transition h-11"
+              placeholder="Ask about diet, workout, or recovery..."
+              className="flex-1 text-xs py-2 px-3 sm:px-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-brand-600 transition h-10 sm:h-11"
             />
 
             <button
               type="submit"
               disabled={!inputText.trim() || isTyping}
-              className="px-4 h-11 bg-brand-600 hover:bg-brand-700 text-white rounded-xl shadow-subtle transition disabled:opacity-40 flex items-center justify-center shrink-0 cursor-pointer"
+              className="w-10 h-10 sm:w-11 sm:h-11 px-0 sm:px-4 bg-brand-600 hover:bg-brand-700 text-white rounded-xl shadow-subtle transition disabled:opacity-40 flex items-center justify-center shrink-0 cursor-pointer"
             >
               <Send className="w-4 h-4 stroke-[2]" />
             </button>

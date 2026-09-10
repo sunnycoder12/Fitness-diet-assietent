@@ -276,10 +276,10 @@ export const SettingsPage: React.FC = () => {
         </p>
 
         {/* Tab Navigation Pill Bar */}
-        <div className="flex flex-wrap items-center gap-2 mt-5 pt-2 border-t border-slate-100">
+        <div className="flex items-center gap-2 mt-4 sm:mt-5 pt-2 border-t border-slate-100 overflow-x-auto no-scrollbar pb-1">
           <button
             onClick={() => setActiveTab('profile')}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
               activeTab === 'profile'
                 ? 'bg-slate-900 text-white shadow-2xs'
                 : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
@@ -291,7 +291,7 @@ export const SettingsPage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('account')}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
               activeTab === 'account'
                 ? 'bg-slate-900 text-white shadow-2xs'
                 : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
@@ -303,7 +303,7 @@ export const SettingsPage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('voice')}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
               activeTab === 'voice'
                 ? 'bg-slate-900 text-white shadow-2xs'
                 : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
@@ -315,7 +315,7 @@ export const SettingsPage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('notifications')}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
               activeTab === 'notifications'
                 ? 'bg-slate-900 text-white shadow-2xs'
                 : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'
@@ -327,7 +327,7 @@ export const SettingsPage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('privacy')}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
               activeTab === 'privacy'
                 ? 'bg-slate-900 text-white shadow-2xs'
                 : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200/80'

@@ -60,17 +60,17 @@ export const DietPlanPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-12 max-w-7xl mx-auto">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-4 sm:pb-5">
         <div>
           <div className="flex items-center gap-1.5 mb-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
               Nutrition Architecture
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
             Diet Plan
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-0.5">
             Your personalized nutrition plan calibrated for body composition and metabolic health.
           </p>
         </div>
@@ -78,7 +78,7 @@ export const DietPlanPage: React.FC = () => {
         <button
           onClick={handleRegenerate}
           disabled={regenerating}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs font-semibold rounded-xl shadow-2xs transition disabled:opacity-50 shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs font-semibold rounded-xl shadow-2xs transition disabled:opacity-50 w-full sm:w-auto shrink-0 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 stroke-[2] ${regenerating ? 'animate-spin' : ''}`} />
           <span>{regenerating ? 'Regenerating...' : 'Regenerate Plan'}</span>
@@ -110,12 +110,12 @@ export const DietPlanPage: React.FC = () => {
       )}
 
       {/* Daily Macro Summary Card */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-card">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Daily Calorie Budget</span>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold tracking-tight text-slate-900">{dietPlan?.total_calories}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{dietPlan?.total_calories}</span>
               <span className="text-xs font-medium text-slate-500">kcal / day (estimate)</span>
             </div>
             {dietPlan?.notes && (
@@ -124,22 +124,22 @@ export const DietPlanPage: React.FC = () => {
           </div>
 
           {/* Macro Distribution */}
-          <div className="grid grid-cols-3 gap-3 w-full md:w-auto">
-            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5 text-center min-w-[110px]">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full md:w-auto">
+            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-2.5 sm:p-3.5 text-center min-w-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Protein</span>
-              <span className="block text-base font-extrabold text-slate-900 mt-0.5">{dietPlan?.protein_target}g</span>
+              <span className="block text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">{dietPlan?.protein_target}g</span>
               <span className="text-[10px] text-emerald-700 font-semibold">~30%</span>
             </div>
 
-            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5 text-center min-w-[110px]">
+            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-2.5 sm:p-3.5 text-center min-w-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Carbs</span>
-              <span className="block text-base font-extrabold text-slate-900 mt-0.5">{dietPlan?.carbs_target}g</span>
+              <span className="block text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">{dietPlan?.carbs_target}g</span>
               <span className="text-[10px] text-amber-700 font-semibold">~45%</span>
             </div>
 
-            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5 text-center min-w-[110px]">
+            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-2.5 sm:p-3.5 text-center min-w-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Fats</span>
-              <span className="block text-base font-extrabold text-slate-900 mt-0.5">{dietPlan?.fats_target}g</span>
+              <span className="block text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">{dietPlan?.fats_target}g</span>
               <span className="text-[10px] text-blue-700 font-semibold">~25%</span>
             </div>
           </div>

@@ -37,7 +37,7 @@ export const VoiceButton: React.FC<VoiceButtonProps> = ({ onTranscript, onError 
         type="button"
         onClick={handleClick}
         title={isListening ? "Stop listening" : "Voice input"}
-        className={`p-2 rounded-md transition-colors flex items-center justify-center border ${
+        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl transition-colors flex items-center justify-center shrink-0 border ${
           isListening
             ? 'bg-red-50 border-red-200 text-red-600'
             : 'border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50'

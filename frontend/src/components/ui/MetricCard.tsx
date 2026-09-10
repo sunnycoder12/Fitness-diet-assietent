@@ -44,16 +44,16 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     : null;
 
   return (
-    <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-slate-300 transition-all">
+    <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-slate-300 transition-all">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">{title}</span>
-        <div className="w-9 h-9 rounded-xl bg-slate-50 text-brand-600 border border-slate-100 flex items-center justify-center">
-          <Icon className="w-4 h-4 stroke-[2]" />
+        <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">{title}</span>
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-50 text-brand-600 border border-slate-100 flex items-center justify-center shrink-0">
+          <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2]" />
         </div>
       </div>
 
-      <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="text-2xl font-bold tracking-tight text-slate-900">{value}</span>
+      <div className="mt-2.5 sm:mt-3 flex items-baseline gap-1.5">
+        <span className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">{value}</span>
         {unit && <span className="text-xs font-medium text-slate-500">{unit}</span>}
       </div>
 

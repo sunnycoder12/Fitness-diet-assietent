@@ -86,32 +86,32 @@ export const ProgressPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-12 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-4 sm:pb-5">
         <div>
           <div className="flex items-center gap-1.5 mb-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
               Analytics & Trends
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
             Progress Tracking
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-0.5">
             Quantitative physical milestones and longitudinal habit tracking analytics.
           </p>
         </div>
 
         <button
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-2xs transition shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs font-semibold rounded-xl shadow-2xs transition shrink-0 w-full sm:w-auto cursor-pointer"
         >
-          <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-          <span>Log Weight Entry</span>
+          <Plus className="w-4 h-4 stroke-[2.5]" />
+          <span>Log Weight Milestone</span>
         </button>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {/* 3 Summary Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <MetricCard
           title="Baseline Weight"
           value={startWeight}
@@ -201,49 +201,96 @@ export const ProgressPage: React.FC = () => {
         )}
       </div>
 
-      {/* Historical Journal Table Card */}
+      {/* Historical Journal Table / Mobile Cards */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden">
-        <div className="p-5 border-b border-slate-200/80 bg-white flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-slate-200/80 bg-white flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">Historical Habit & Metric Log</h3>
+          <span className="text-xs text-slate-400 font-medium">{history.length} entries</span>
         </div>
 
         {history.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
-                <tr>
-                  <th className="py-3.5 px-5">Date</th>
-                  <th className="py-3.5 px-5">Weight</th>
-                  <th className="py-3.5 px-5">Water</th>
-                  <th className="py-3.5 px-5">Steps</th>
-                  <th className="py-3.5 px-5">Sleep</th>
-                  <th className="py-3.5 px-5">Workout</th>
-                  <th className="py-3.5 px-5">Notes</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
-                {history.slice().reverse().map((entry, idx) => (
-                  <tr key={entry.id || idx} className="hover:bg-slate-50/70 transition">
-                    <td className="py-3.5 px-5 font-bold text-slate-900 whitespace-nowrap">{entry.date}</td>
-                    <td className="py-3.5 px-5 font-extrabold text-slate-900">{entry.weight ? `${entry.weight} kg` : '—'}</td>
-                    <td className="py-3.5 px-5 text-slate-600 font-medium">{entry.water} glasses</td>
-                    <td className="py-3.5 px-5 text-slate-600 font-medium">{entry.steps.toLocaleString()}</td>
-                    <td className="py-3.5 px-5 text-slate-600 font-medium">{entry.sleep} hrs</td>
-                    <td className="py-3.5 px-5">
+          <>
+            {/* Mobile Cards View (< sm) */}
+            <div className="block sm:hidden divide-y divide-slate-100">
+              {history.slice().reverse().map((entry, idx) => (
+                <div key={entry.id || idx} className="p-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-900">{entry.date}</span>
+                    <span className="text-xs font-extrabold text-brand-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      {entry.weight ? `${entry.weight} kg` : 'Weight unlogged'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Water</span>
+                      <span className="font-semibold text-slate-700">{entry.water} glasses</span>
+                    </div>
+                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Steps</span>
+                      <span className="font-semibold text-slate-700">{entry.steps.toLocaleString()}</span>
+                    </div>
+                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Sleep</span>
+                      <span className="font-semibold text-slate-700">{entry.sleep} hrs</span>
+                    </div>
+                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-100 flex items-center justify-between">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold">Workout</span>
                       {entry.workout_completed ? (
-                        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                          <Check className="w-3 h-3 stroke-[2.5]" /> Completed
-                        </span>
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Done</span>
                       ) : (
-                        <span className="text-slate-400">—</span>
+                        <span className="text-[10px] text-slate-400">None</span>
                       )}
-                    </td>
-                    <td className="py-3.5 px-5 text-slate-500 max-w-xs truncate">{entry.notes || '—'}</td>
+                    </div>
+                  </div>
+
+                  {entry.notes && (
+                    <p className="text-[11px] text-slate-500 italic bg-slate-50/60 p-2 rounded-lg border border-slate-100">
+                      "{entry.notes}"
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View (>= sm) */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
+                  <tr>
+                    <th className="py-3.5 px-5">Date</th>
+                    <th className="py-3.5 px-5">Weight</th>
+                    <th className="py-3.5 px-5">Water</th>
+                    <th className="py-3.5 px-5">Steps</th>
+                    <th className="py-3.5 px-5">Sleep</th>
+                    <th className="py-3.5 px-5">Workout</th>
+                    <th className="py-3.5 px-5">Notes</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {history.slice().reverse().map((entry, idx) => (
+                    <tr key={entry.id || idx} className="hover:bg-slate-50/70 transition">
+                      <td className="py-3.5 px-5 font-bold text-slate-900 whitespace-nowrap">{entry.date}</td>
+                      <td className="py-3.5 px-5 font-extrabold text-slate-900">{entry.weight ? `${entry.weight} kg` : '—'}</td>
+                      <td className="py-3.5 px-5 text-slate-600 font-medium">{entry.water} glasses</td>
+                      <td className="py-3.5 px-5 text-slate-600 font-medium">{entry.steps.toLocaleString()}</td>
+                      <td className="py-3.5 px-5 text-slate-600 font-medium">{entry.sleep} hrs</td>
+                      <td className="py-3.5 px-5">
+                        {entry.workout_completed ? (
+                          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                            <Check className="w-3 h-3 stroke-[2.5]" /> Completed
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-5 text-slate-500 max-w-xs truncate">{entry.notes || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         ) : (
           <p className="text-xs text-slate-400 text-center py-8">No historical entries found.</p>
         )}

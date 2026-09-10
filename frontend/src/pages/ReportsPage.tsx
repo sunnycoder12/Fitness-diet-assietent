@@ -74,17 +74,17 @@ export const ReportsPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-12 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-4 sm:pb-5">
         <div>
           <div className="flex items-center gap-1.5 mb-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
               Documentation & Exports
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
             Fitness Reports
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-0.5">
             Comprehensive health, nutrition, and exercise summary reports compiled in PDF format.
           </p>
         </div>
@@ -92,7 +92,7 @@ export const ReportsPage: React.FC = () => {
         <button
           onClick={handleGenerate}
           disabled={generating}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-2xs transition disabled:opacity-50 shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-2xs transition disabled:opacity-50 w-full sm:w-auto shrink-0 cursor-pointer"
         >
           {generating ? (
             <>
@@ -101,7 +101,7 @@ export const ReportsPage: React.FC = () => {
             </>
           ) : (
             <>
-              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <Plus className="w-4 h-4 stroke-[2]" />
               <span>Generate New Report</span>
             </>
           )}
@@ -145,68 +145,114 @@ export const ReportsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Reports Table / List */}
+      {/* Reports Table / Mobile Cards */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden">
-        <div className="p-5 border-b border-slate-200/80 bg-white">
+        <div className="p-4 sm:p-5 border-b border-slate-200/80 bg-white flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">Report Archive</h3>
+          <span className="text-xs text-slate-400 font-medium">{reports.length} reports</span>
         </div>
 
         {reports.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
-                <tr>
-                  <th className="py-3.5 px-5">Report Title</th>
-                  <th className="py-3.5 px-5">Date Generated</th>
-                  <th className="py-3.5 px-5">File Name</th>
-                  <th className="py-3.5 px-5 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
-                {reports.map((report) => (
-                  <tr key={report.id} className="hover:bg-slate-50/70 transition">
-                    <td className="py-3.5 px-5 font-bold text-slate-900">
-                      <div className="flex items-center gap-2.5">
-                        <FileText className="w-4 h-4 text-brand-600 stroke-[2]" />
-                        <span>{report.title}</span>
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-5 text-slate-500 whitespace-nowrap">
+          <>
+            {/* Mobile Cards View (< sm) */}
+            <div className="block sm:hidden divide-y divide-slate-100">
+              {reports.map((report) => (
+                <div key={report.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-brand-600 stroke-[2] shrink-0" />
+                      <span className="text-xs font-bold text-slate-900">{report.title}</span>
+                    </div>
+                    <span className="text-[10px] text-slate-400 shrink-0">
                       {new Date(report.created_at).toLocaleDateString(undefined, {
-                        year: 'numeric',
                         month: 'short',
                         day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
                       })}
-                    </td>
-                    <td className="py-3.5 px-5 font-mono text-[11px] text-slate-500 max-w-xs truncate">
-                      {report.file_path}
-                    </td>
-                    <td className="py-3.5 px-5 text-right">
-                      <button
-                        onClick={() => handleDownload(report.id, report.file_path)}
-                        disabled={downloadingId === report.id}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-2xs transition disabled:opacity-50 cursor-pointer"
-                      >
-                        {downloadingId === report.id ? (
-                          <>
-                            <Loader2 className="w-3.5 h-3.5 stroke-[2] animate-spin" />
-                            <span>Downloading...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Download className="w-3.5 h-3.5 stroke-[2]" />
-                            <span>Download PDF</span>
-                          </>
-                        )}
-                      </button>
-                    </td>
+                    </span>
+                  </div>
+
+                  <div className="text-[11px] font-mono text-slate-400 truncate bg-slate-50 p-2 rounded-lg border border-slate-100">
+                    {report.file_path}
+                  </div>
+
+                  <button
+                    onClick={() => handleDownload(report.id, report.file_path)}
+                    disabled={downloadingId === report.id}
+                    className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-2xs transition disabled:opacity-50 cursor-pointer"
+                  >
+                    {downloadingId === report.id ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 stroke-[2] animate-spin" />
+                        <span>Downloading...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-3.5 h-3.5 stroke-[2]" />
+                        <span>Download PDF</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View (>= sm) */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
+                  <tr>
+                    <th className="py-3.5 px-5">Report Title</th>
+                    <th className="py-3.5 px-5">Date Generated</th>
+                    <th className="py-3.5 px-5">File Name</th>
+                    <th className="py-3.5 px-5 text-right">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {reports.map((report) => (
+                    <tr key={report.id} className="hover:bg-slate-50/70 transition">
+                      <td className="py-3.5 px-5 font-bold text-slate-900">
+                        <div className="flex items-center gap-2.5">
+                          <FileText className="w-4 h-4 text-brand-600 stroke-[2]" />
+                          <span>{report.title}</span>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-5 text-slate-500 whitespace-nowrap">
+                        {new Date(report.created_at).toLocaleDateString(undefined, {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </td>
+                      <td className="py-3.5 px-5 font-mono text-[11px] text-slate-500 max-w-xs truncate">
+                        {report.file_path}
+                      </td>
+                      <td className="py-3.5 px-5 text-right">
+                        <button
+                          onClick={() => handleDownload(report.id, report.file_path)}
+                          disabled={downloadingId === report.id}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-2xs transition disabled:opacity-50 cursor-pointer"
+                        >
+                          {downloadingId === report.id ? (
+                            <>
+                              <Loader2 className="w-3.5 h-3.5 stroke-[2] animate-spin" />
+                              <span>Downloading...</span>
+                            </>
+                          ) : (
+                            <>
+                              <Download className="w-3.5 h-3.5 stroke-[2]" />
+                              <span>Download PDF</span>
+                            </>
+                          )}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         ) : (
           <div className="p-8">
             <EmptyState

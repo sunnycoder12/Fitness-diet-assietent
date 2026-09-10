@@ -54,8 +54,8 @@ export const HabitTracker: React.FC<HabitTrackerProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
-      <div className="flex items-center justify-between mb-4">
+    <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-card">
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
         <div>
           <h3 className="text-sm font-bold text-slate-900">Today's Overview</h3>
           <p className="text-xs text-slate-500">Daily adherence tracking across key lifestyle parameters</p>
@@ -63,7 +63,7 @@ export const HabitTracker: React.FC<HabitTrackerProps> = ({
         {saving && <span className="text-[11px] text-brand-600 font-semibold animate-pulse">Syncing...</span>}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Water Intake */}
         <div className="bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 flex flex-col justify-between">
           <div className="flex items-center justify-between">

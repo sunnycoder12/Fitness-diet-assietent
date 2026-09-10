@@ -94,19 +94,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
 
   return (
     <>
-      {/* Desktop sticky sidebar - flawlessly aligned under Navbar h-24 */}
-      <aside className="hidden lg:flex flex-col w-64 shrink-0 sticky top-24 h-[calc(100vh-6rem)] bg-white border-r border-slate-200/80 z-20 overflow-y-auto">
+      {/* Desktop sticky sidebar - aligned under Navbar */}
+      <aside className="hidden lg:flex flex-col w-64 shrink-0 sticky top-16 sm:top-20 lg:top-24 h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] lg:h-[calc(100vh-6rem)] bg-white border-r border-slate-200/80 z-20 overflow-y-auto">
         {sidebarContent}
       </aside>
 
       {/* Mobile drawer overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300"
             onClick={onCloseMobile}
           />
-          <div className="fixed inset-y-0 left-0 w-72 z-50 shadow-dropdown bg-white rounded-r-3xl overflow-hidden">
+          {/* Drawer Container */}
+          <div className="fixed inset-y-0 left-0 w-[82vw] max-w-xs z-50 shadow-dropdown bg-white rounded-r-3xl overflow-hidden flex flex-col transform transition-transform duration-300 ease-out">
             {sidebarContent}
           </div>
         </div>

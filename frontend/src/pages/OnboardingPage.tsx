@@ -94,15 +94,15 @@ export const OnboardingPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F7F8FA] flex flex-col justify-center py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
       <div className="max-w-xl w-full mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-slate-200 text-slate-700 rounded-full text-xs font-semibold mb-3 shadow-2xs">
             <Activity className="w-3.5 h-3.5 text-brand-600 stroke-[2]" />
             <span>Fitness Profile Assessment</span>
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             Personalize Your Protocol
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -110,11 +110,11 @@ export const OnboardingPage: React.FC = () => {
           </p>
 
           {/* Stepper Progression */}
-          <div className="flex items-center justify-center gap-2 mt-5">
+          <div className="flex items-center justify-center gap-1 sm:gap-2 mt-4 sm:mt-5">
             {Array.from({ length: totalSteps }).map((_, i) => (
               <div key={i} className="flex items-center">
                 <div
-                  className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center border transition-all ${
+                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[11px] sm:text-xs font-bold flex items-center justify-center border transition-all ${
                     step === i + 1
                       ? 'bg-brand-600 border-brand-600 text-white shadow-2xs'
                       : step > i + 1
@@ -122,11 +122,11 @@ export const OnboardingPage: React.FC = () => {
                       : 'bg-white border-slate-200 text-slate-400'
                   }`}
                 >
-                  {step > i + 1 ? <Check className="w-4 h-4 stroke-[2.5]" /> : i + 1}
+                  {step > i + 1 ? <Check className="w-3.5 h-3.5 stroke-[2.5]" /> : i + 1}
                 </div>
                 {i < totalSteps - 1 && (
                   <div
-                    className={`w-5 sm:w-8 h-0.5 mx-1 transition-colors ${
+                    className={`w-3 sm:w-8 h-0.5 mx-0.5 sm:mx-1 transition-colors ${
                       step > i + 1 ? 'bg-brand-600' : 'bg-slate-200'
                     }`}
                   />
@@ -136,8 +136,8 @@ export const OnboardingPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Wizard Form Card with Rounded-2xl Edges */}
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-card">
+        {/* Wizard Form Card */}
+        <div className="bg-white rounded-2xl p-4 sm:p-8 border border-slate-200/90 shadow-card">
           {error && (
             <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 mb-5">
               {error}
