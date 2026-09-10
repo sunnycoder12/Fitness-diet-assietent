@@ -1,0 +1,59 @@
+# Environment & Secrets (NEVER COMMIT)
+.env
+.env.*
+*.env
+*.env.local
+backend/.env
+frontend/.env
+frontend/.env.local
+!*.env.example
+
+# Python
+__pycache__/
+**/*.py[cod]
+**/*$py.class
+*.pyc
+*.pyo
+venv/
+backend/venv/
+.venv/
+env/
+.pytest_cache/
+backend/.pytest_cache/
+.coverage
+htmlcov/
+
+# Database & Generated files
+*.db
+*.sqlite3
+*.db-shm
+*.db-wal
+backend/*.db
+backend/fitgenie.db
+fitgenie.db
+reports/
+backend/reports/*.pdf
+*.pdf
+
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+dist-ssr/
+frontend/dist-ssr/
+.vite/
+frontend/.vite/
+*.local
+
+# System & IDE
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vercel/

@@ -1,0 +1,48 @@
+services:
+  # Backend FastAPI Web Service
+  - type: web
+    name: fitgenie-backend
+    env: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PROJECT_NAME
+        value: FitGenie AI
+      - key: DATABASE_URL
+        value: sqlite:///./fitgenie.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: USE_MOCK_AI
+        value: "false"
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_API_KEY_SECONDARY
+        sync: false
+      - key: AI_MODEL
+        value: openai/gpt-4o-mini
+      - key: AI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: FRONTEND_URL
+        value: https://fitgenie-frontend.onrender.com
+
+  # Frontend Static Site
+  - type: web
+    name: fitgenie-frontend
+    env: static
+    region: oregon
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://fitgenie-backend.onrender.com/api

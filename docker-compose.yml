@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PROJECT_NAME=FitGenie AI
+      - DATABASE_URL=sqlite:///./fitgenie.db
+      - JWT_SECRET_KEY=fitgenie-super-secret-key-change-in-production-2026
+      - USE_MOCK_AI=${USE_MOCK_AI:-false}
+      - AI_API_KEY=${AI_API_KEY:-}
+      - AI_API_KEY_SECONDARY=${AI_API_KEY_SECONDARY:-}
+      - AI_MODEL=${AI_MODEL:-openai/gpt-4o-mini}
+      - AI_BASE_URL=${AI_BASE_URL:-https://openrouter.ai/api/v1}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:5173}
+    volumes:
+      - fitgenie-data:/app
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=http://localhost:8000/api
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  fitgenie-data:
