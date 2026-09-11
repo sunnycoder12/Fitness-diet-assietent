@@ -1,6 +1,4 @@
 # Environment & Secrets (NEVER COMMIT)
-.env
-.env.*
 *.env
 *.env.local
 backend/.env
@@ -50,10 +48,10 @@ frontend/.vite/
 .DS_Store
 **/.DS_Store
 .idea/
-.vscode/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 .vercel/
+config.bat

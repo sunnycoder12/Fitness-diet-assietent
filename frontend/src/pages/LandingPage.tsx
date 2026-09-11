@@ -32,7 +32,7 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col text-slate-900 selection:bg-brand-500 selection:text-white">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 h-16 sm:h-20 lg:h-24 flex items-center transition-all">
+      <header className="shrink-0 sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 h-16 sm:h-20 lg:h-24 flex items-center transition-all">
         <div className="max-w-7xl mx-auto w-full px-3.5 sm:px-6 lg:px-10 flex items-center justify-between">
           <div className="flex items-center gap-2.5 sm:gap-3.5">
             <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-xl sm:rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-subtle">
@@ -86,7 +86,7 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+      <section className="shrink-0 relative pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -97,8 +97,10 @@ export const LandingPage: React.FC = () => {
                 <span>AI Health & Nutrition Assistant</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.2]">
-                Personalized wellness recommendations driven by <span className="text-brand-600">clinical insight</span>.
+              <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight sm:leading-[1.2]">
+                <span className="block sm:inline">Personalized wellness</span>{' '}
+                <span className="block sm:inline">recommendations driven by</span>{' '}
+                <span className="text-brand-600">clinical insight</span>.
               </h1>
 
               <p className="text-base text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
@@ -201,7 +203,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Features Grid */}
-      <section className="py-16 bg-white border-y border-slate-200">
+      <section className="shrink-0 py-16 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">Core Capabilities</span>
@@ -275,7 +277,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Health Safety Section */}
-      <section className="py-8 bg-slate-50 border-b border-slate-200">
+      <section className="shrink-0 py-8 bg-slate-50 border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="inline-flex items-center gap-1.5 text-slate-700 font-semibold text-xs uppercase tracking-wide mb-2">
             <ShieldCheck className="w-4 h-4 text-brand-600" />
@@ -288,7 +290,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Final Call to Action */}
-      <section className="py-14 bg-white text-center">
+      <section className="shrink-0 py-14 bg-white text-center">
         <div className="max-w-2xl mx-auto px-4 space-y-4">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Build sustainable fitness habits today.
@@ -309,7 +311,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Minimal Footer */}
-      <footer className="mt-auto py-6 bg-white border-t border-slate-200 text-xs text-slate-500">
+      <footer className="shrink-0 mt-auto py-6 bg-white border-t border-slate-200 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 font-medium text-slate-700">
             <Activity className="w-3.5 h-3.5 text-brand-600" />
